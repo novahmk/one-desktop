@@ -1,0 +1,74 @@
+# Gera os instaladores do One para Windows (.exe) e Mac (.dmg).
+# - Em todo push na main: só gera e guarda em Artifacts (para conferir).
+# - Numa etiqueta vX.Y.Z (igual à versão do package.json): gera e publica a versão em Releases.
+#   O site baixa sempre da última versão: .../releases/latest/download/One-Windows.exe e One-Mac.dmg
+name: Instaladores
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: instaladores-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  gerar:
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - sistema: windows-latest
+            comando: dist:win
+            arquivo: dist/One-Windows.exe
+            nome: One-Windows
+          - sistema: macos-latest
+            comando: dist:mac
+            arquivo: dist/One-Mac.dmg
+            nome: One-Mac
+    runs-on: ${{ matrix.sistema }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Confere que a etiqueta bate com a versão
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: |
+          versao="v$(node -p 'require("./package.json").version')"
+          [ "$versao" = "$GITHUB_REF_NAME" ] || { echo "Etiqueta $GITHUB_REF_NAME diferente da versão $versao do package.json"; exit 1; }
+      - run: npm run ${{ matrix.comando }}
+        env:
+          # Sem certificado ainda: não procura um no chaveiro da máquina de build.
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.nome }}
+          path: ${{ matrix.arquivo }}
+          retention-days: 14
+          if-no-files-found: error
+
+  publicar:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: gerar
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: arquivos
+          merge-multiple: true
+      - name: Publica a versão
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -la arquivos
+          gh release create "$GITHUB_REF_NAME" arquivos/One-Windows.exe arquivos/One-Mac.dmg \
+            --repo "$GITHUB_REPOSITORY" --title "One ${GITHUB_REF_NAME#v}" --latest \
+            --notes "Baixe pelo site: https://onedashboard.app/baixar"

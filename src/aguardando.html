@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'" />
+    <title>One — continue no navegador</title>
+    <style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: radial-gradient(1200px 600px at 80% -10%, #2b2a7a 0%, transparent 60%),
+              radial-gradient(900px 500px at 110% 110%, #0f5d63 0%, transparent 55%), #0b102a;
+  color: #e8ecf8;
+}
+main { max-width: 440px; padding: 40px 36px; text-align: center; }
+h1 { font-size: 22px; margin: 18px 0 10px; }
+p { color: #b9c2dc; line-height: 1.55; margin: 0 0 8px; }
+a.botao {
+  display: inline-block; margin-top: 22px; padding: 12px 22px; border-radius: 10px;
+  background: #1660e0; color: #fff; font-weight: 600; text-decoration: none;
+}
+a.botao.secundario { background: transparent; color: #b9c2dc; border: 1px solid #36406a; margin-left: 8px; }
+.marca { font-size: 34px; font-weight: 800; letter-spacing: -0.5px; }
+.marca span { background: linear-gradient(90deg, #8b5cf6, #3b82f6, #2dd4bf); -webkit-background-clip: text; color: transparent; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="marca"><span>One</span></div>
+      <h1>Continue no navegador</h1>
+      <p>Abrimos o seu navegador para você entrar com o Google.</p>
+      <p>Quando terminar, o navegador pergunta se pode abrir o One: confirme, e você volta para cá já com a conta aberta.</p>
+      <a class="botao secundario" href="https://onedashboard.app/auth">Voltar para a tela de entrada</a>
+    </main>
+  </body>
+</html>

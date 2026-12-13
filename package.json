@@ -1,0 +1,23 @@
+{
+  "name": "one-desktop",
+  "productName": "One",
+  "version": "1.0.0",
+  "description": "One: gestão e performance do seu time, no computador",
+  "author": "One",
+  "private": true,
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:mac": "electron-builder --mac --publish never",
+    "dist:win": "electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/novahmk/one-desktop.git"
+  },
+  "homepage": "https://onedashboard.app/baixar"
+}

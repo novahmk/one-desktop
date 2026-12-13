@@ -1,0 +1,64 @@
+# Instaladores do app de computador do One (electron-builder).
+#   npm run dist:mac   -> dist/One-Mac.dmg (um só arquivo para Mac com chip Apple e com Intel)
+#   npm run dist:win   -> dist/One-Windows.exe (instalador, não pede administrador)
+# Os nomes não levam a versão: o site aponta para .../releases/latest/download/<nome>.
+appId: app.onedashboard.desktop
+productName: One
+copyright: One
+directories:
+  output: dist
+  buildResources: build
+files:
+  - src/**/*
+  - package.json
+# Só os idiomas usados: o app fica menor.
+electronLanguages:
+  - pt-BR
+  - pt-PT
+  - en-US
+protocols:
+  - name: One
+    schemes:
+      - one
+
+mac:
+  category: public.app-category.business
+  target:
+    - target: dmg
+      arch:
+        - universal
+  # Assinatura "ad-hoc": basta para o Mac abrir o app depois de liberado em Ajustes > Privacidade
+  # e Segurança. Para abrir sem aviso é preciso a conta de desenvolvedor da Apple (assinar e
+  # notarizar); aí trocam-se estas duas linhas pela identidade do certificado.
+  identity: "-"
+  hardenedRuntime: false
+  artifactName: One-Mac.${ext}
+  extendInfo:
+    NSMicrophoneUsageDescription: O One usa o microfone para gravar os áudios dos processos.
+dmg:
+  title: One
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: One-Windows.${ext}
+nsis:
+  oneClick: true
+  perMachine: false
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: One
+  runAfterFinish: true
+  deleteAppDataOnUninstall: false
+
+# Travas do Electron: o app não roda como Node, não aceita depurador nem NODE_OPTIONS, só carrega
+# o próprio código empacotado (conferido) e não dá poderes extras a páginas locais.
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+  grantFileProtocolExtraPrivileges: false
