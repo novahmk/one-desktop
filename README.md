@@ -24,9 +24,10 @@ administrador), cria o atalho na área de trabalho e abre o One. Na primeira vez
 pode mostrar "O Windows protegeu o computador": clique em **Mais informações** e depois em
 **Executar assim mesmo**.
 
-**Mac (macOS 12 ou mais novo, chip Apple ou Intel):** abra `One-Mac.dmg` e arraste o One para
-**Aplicativos**. Na primeira vez, o Mac avisa que não pode verificar o app: abra **Ajustes do
-Sistema > Privacidade e Segurança** e clique em **Abrir assim mesmo**.
+**Mac (macOS 13 ou mais novo, chip Apple ou Intel):** abra `One-Mac.dmg` e arraste o One para
+**Aplicativos**. Na primeira vez que abrir o One, o Mac avisa que não pôde verificar o app:
+feche o aviso, abra **Ajustes do Sistema > Privacidade e Segurança**, clique em **Abrir Mesmo
+Assim** no fim da página e confirme com a senha do Mac.
 
 Esses avisos aparecem porque o app ainda não tem assinatura digital da Apple e da Microsoft.
 
